@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumora | ইলেকট্রিক্স ও ঘর সাজানোর পণ্য</title>
+<meta name="description" content="ইলেকট্রিক্স পণ্য আর ঘর সাজানোর সুন্দর জিনিস, হোয়াটসঅ্যাপে সহজ অর্ডার।">
+<style>
+  :root{
+    --bg:#fbf8f3; --card:#ffffff; --ink:#1f2430; --muted:#6b7280;
+    --brand:#c8892b; --brand-dark:#9c6516; --night:#171a22; --line:#ece6db;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  a{text-decoration:none;color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+
+  header{position:sticky;top:0;z-index:10;background:rgba(251,248,243,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-size:1.5rem;font-weight:700;letter-spacing:.5px}
+  .logo span{color:var(--brand)}
+  .nav a.btn-sm{background:#25d366;color:#fff;padding:8px 14px;border-radius:999px;font-size:.9rem;font-weight:600}
+
+  .hero{background:linear-gradient(135deg,var(--night),#2b2f3d);color:#fff;padding:56px 0 64px;text-align:center}
+  .hero h1{font-size:clamp(1.8rem,6vw,3rem);line-height:1.25;margin-bottom:12px}
+  .hero h1 em{font-style:normal;color:#f2c46d}
+  .hero p{color:#cfd3dc;max-width:520px;margin:0 auto 24px}
+  .btn{display:inline-block;background:var(--brand);color:#fff;padding:13px 26px;border-radius:999px;font-weight:600;border:0;cursor:pointer;font-size:1rem}
+  .btn:hover{background:var(--brand-dark)}
+
+  .perks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:-28px;position:relative}
+  .perk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;font-size:.82rem;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+  .perk b{display:block;font-size:1.4rem}
+
+  .hero .owner{width:140px;height:140px;border-radius:50%;object-fit:cover;object-position:center 22%;border:4px solid #f2c46d;margin:0 auto 14px;display:block;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .hero .brand{font-size:2.4rem;font-weight:700;letter-spacing:2px;line-height:1.1}
+  .hero .brand span{color:#f2c46d}
+  .hero .tag{font-size:.85rem;letter-spacing:3px;color:#f2c46d;margin:6px 0 18px}
+
+  section{padding:44px 0}
+  h2{font-size:1.5rem;margin-bottom:6px}
+  .sub{color:var(--muted);margin-bottom:20px}
+
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  .filters button{border:1px solid var(--line);background:var(--card);padding:8px 18px;border-radius:999px;font-size:.95rem;cursor:pointer;font-family:inherit}
+  .filters button.active{background:var(--night);color:#fff;border-color:var(--night)}
+
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr);gap:18px}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+  .thumb{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:3.6rem;background:linear-gradient(135deg,#f6efe2,#efe3cc)}
+  .info{padding:12px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .info h3{font-size:1rem}
+  .info small{color:var(--muted)}
+  .price{font-weight:700;color:var(--brand-dark);font-size:1.1rem;margin-top:auto}
+  .order{margin-top:8px;display:block;text-align:center;background:#25d366;color:#fff;padding:9px;border-radius:10px;font-weight:600;font-size:.9rem}
+
+  .how{background:#f3ecdf}
+  .steps{display:grid;gap:12px}
+  @media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .step{background:var(--card);border-radius:14px;padding:18px;border:1px solid var(--line)}
+  .step b{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;align-items:center;justify-content:center;margin-bottom:8px}
+
+  footer{background:var(--night);color:#cfd3dc;padding:32px 0;text-align:center;font-size:.92rem}
+  footer .logo{color:#fff;margin-bottom:8px}
+  footer a{color:#f2c46d}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">Lumo<span>ra</span></a>
+    <a class="btn-sm" href="#" id="topWa">হোয়াটসঅ্যাপ</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <img class="owner" src="banner.jpg" alt="Lumora" onerror="this.style.display='none'">
+    <div class="brand">Lumo<span>ra</span></div>
+    <div class="tag">ELECTRONICS &amp; HOME DECOR</div>
+    <h1>আপনার ঘর হোক <em>আলোয় ভরা</em>,<br>আরও স্মার্ট, আরও সুন্দর</h1>
+    <p>ইলেকট্রিক্স গ্যাজেট আর ঘর সাজানোর বাছাই করা পণ্য, এক জায়গায়। পছন্দ করুন, হোয়াটসঅ্যাপে অর্ডার দিন।</p>
+    <a class="btn" href="#products">পণ্য দেখুন</a>
+  </div>
+</div>
+
+<div class="wrap perks">
+  <div class="perk"><b>🚚</b>দ্রুত ডেলিভারি</div>
+  <div class="perk"><b>💵</b>ক্যাশ অন ডেলিভারি</div>
+  <div class="perk"><b>🔁</b>সহজ রিটার্ন</div>
+</div>
+
+<section id="products">
+  <div class="wrap">
+    <h2>আমাদের পণ্য</h2>
+    <p class="sub">ক্যাটাগরি বেছে নিয়ে দেখুন</p>
+    <div class="filters" id="filters">
+      <button class="active" data-cat="all">সব</button>
+      <button data-cat="electronics">ইলেকট্রিক্স</button>
+      <button data-cat="decor">ঘর সাজানো</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap">
+    <h2>কীভাবে অর্ডার করবেন</h2>
+    <p class="sub">মাত্র তিন ধাপ</p>
+    <div class="steps">
+      <div class="step"><b>১</b><p>পছন্দের পণ্যের নিচে "অর্ডার করুন" বাটনে চাপ দিন।</p></div>
+      <div class="step"><b>২</b><p>হোয়াটসঅ্যাপে আপনার নাম আর ঠিকানা পাঠান।</p></div>
+      <div class="step"><b>৩</b><p>পণ্য হাতে পেয়ে টাকা দিন (ক্যাশ অন ডেলিভারি)।</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">Lumora</div>
+    <p>ইলেকট্রিক্স ও ঘর সাজানোর পণ্য</p>
+    <p style="margin-top:8px">যোগাযোগ: <a href="#" id="footWa">হোয়াটসঅ্যাপে মেসেজ করুন</a></p>
+    <p style="margin-top:12px;font-size:.8rem;opacity:.7">© <span id="yr"></span> Lumora. সর্বস্বত্ব সংরক্ষিত।</p>
+  </div>
+</footer>
+
+<script>
+  // ====== এখানে নিজের তথ্য বদলান ======
+  const SHOP_NAME = "Lumora";
+  const WHATSAPP  = "8801XXXXXXXXX"; // দেশের কোডসহ নম্বর, যেমন 8801712345678 (+ বা ফাঁকা ছাড়া)
+
+  // পণ্যের তালিকা: নাম, ক্যাটাগরি (electronics / decor), দাম, ইমোজি
+  const products = [
+    {name:"স্মার্ট এলইডি বাল্ব",    cat:"electronics", price:450,  icon:"💡", note:"রঙ বদলায়, রিমোট সহ"},
+    {name:"ওয়্যারলেস ইয়ারবাড",     cat:"electronics", price:1290, icon:"🎧", note:"দীর্ঘ ব্যাটারি লাইফ"},
+    {name:"পাওয়ার ব্যাংক ১০০০০mAh", cat:"electronics", price:1450, icon:"🔋", note:"ফাস্ট চার্জিং"},
+    {name:"মিনি ব্লুটুথ স্পিকার",    cat:"electronics", price:990,  icon:"🔊", note:"হালকা, বহনযোগ্য"},
+    {name:"ফেইরি লাইট স্ট্রিং",      cat:"decor",       price:350,  icon:"✨", note:"ঘর সাজানোর জাদু"},
+    {name:"ওয়াল ক্লক (মডার্ন)",     cat:"decor",       price:850,  icon:"🕰️", note:"নিঃশব্দ মুভমেন্ট"},
+    {name:"সিরামিক ফুলদানি",        cat:"decor",       price:690,  icon:"🏺", note:"হাতে বানানো লুক"},
+    {name:"টেবিল ল্যাম্প",          cat:"decor",       price:1190, icon:"🛋️", note:"গরম আলো, আরামদায়ক"}
+  ];
+  // =====================================
+
+  const grid = document.getElementById("grid");
+  const bn = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+  const wa = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+
+  function render(cat){
+    grid.innerHTML = products
+      .filter(p => cat === "all" || p.cat === cat)
+      .map(p => `
+        <div class="card">
+          <div class="thumb">${p.icon}</div>
+          <div class="info">
+            <h3>${p.name}</h3>
+            <small>${p.note}</small>
+            <div class="price">৳ ${bn(p.price.toLocaleString("en-US"))}</div>
+            <a class="order" target="_blank" rel="noopener"
+               href="${wa(`আসসালামু আলাইকুম, আমি "${p.name}" অর্ডার করতে চাই। (${SHOP_NAME})`)}">অর্ডার করুন</a>
+          </div>
+        </div>`).join("");
+  }
+
+  document.getElementById("filters").addEventListener("click", e => {
+    if(e.target.tagName !== "BUTTON") return;
+    document.querySelectorAll("#filters button").forEach(b => b.classList.remove("active"));
+    e.target.classList.add("active");
+    render(e.target.dataset.cat);
+  });
+
+  const hello = wa(`আসসালামু আলাইকুম, ${SHOP_NAME} সম্পর্কে জানতে চাই।`);
+  document.getElementById("topWa").href = hello;
+  document.getElementById("footWa").href = hello;
+  document.getElementById("yr").textContent = bn(new Date().getFullYear());
+  render("all");
+</script>
+</body>
+</html>
